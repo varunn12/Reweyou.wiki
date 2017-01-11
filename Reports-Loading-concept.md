@@ -17,9 +17,9 @@ Why are we dividing the list in two parts:
 ###Handling Response
 With the response back to our app as a list with reports as element, appropiate refreshing and adding of reports takes place as described.
 
-**First** part of the list contains new reports hence the code will add them as it is to the recycler view. This is also done in a different way. If the user has scrolled the reports or if the first item isn't visible fully then the scroll position will not be changed while adding items to the top of the list. The new reports adding event will be reported to user by a hanging notification saying '2 New Reports' for example. If the user hasn't scrolled yet or is at the top of the list then the list would be scrolled to top upon adding of new reports.
+**First part** of the list contains new reports hence the code will add them as it is to the recycler view. This is also done in a different way. If the user has scrolled the reports or if the first item isn't visible fully then the scroll position will not be changed while adding items to the top of the list. The new reports adding event will be reported to user by a hanging notification saying '2 New Reports' for example. If the user hasn't scrolled yet or is at the top of the list then the list would be scrolled to top upon adding of new reports.
 
-**Second** part of the list contains the reports which are already on user's screen and to prevent recycler view from creating new views or layout views again, we'll simply update the data by calling 'onbindviewholder' method with some new payloads.
+**Second part** of the list contains the reports which are already on user's screen and to prevent recycler view from creating new views or layout views again, we'll simply update the data by calling 'onbindviewholder' method with some new payloads.
 
 ###FAQ's
 
