@@ -8,8 +8,8 @@ Upon creation of HomeActivity, our first job is to load reports from cache to pr
 At present, only latest 10 posts are cached. Before attaching them to adapter, we'll take a note of the latest report's 'postid'. This 'latestpostid' variable will help us to keep a track of the latest report, we have in our cache and will be useful while getting new reports from server.
 
 ###Getting new reports from server
-After we make a post request with params 'latestpostid' to the backend server, the server will then return a list of reports that consists of two parts:
-**1.** All the reports whose 'postid' is greater than that of our request params 'latestpostid'. Infact this is a list of new reports.
+After we make a post request with params 'latestpostid' to the backend server, the server will then return a list of reports that consists of two parts:  
+**1.** All the reports whose 'postid' is greater than that of our request params 'latestpostid'. Infact this is a list of new reports.  
 **2.** All the reports whose 'postid' is less than or equal to 'latestpostid'. This will be useful for refreshing our old feeds which are currently on the user screen
 
 Why are we dividing the list in two parts:
