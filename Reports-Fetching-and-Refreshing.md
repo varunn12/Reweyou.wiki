@@ -4,13 +4,13 @@ We are assuming that we have feeds already in the app's cache(this may be any st
 ###Loading feeds from cache
 Upon creation of HomeActivity, our first job is to load reports from cache to prevent user wait time on start.
 
-###Get Latest Report 'postid' from cache
-At present, only latest 10 posts are cached. Before attaching them to adapter, we'll take a note of the latest report's 'postid'. This 'latestpostid' variable will help us to keep a track of the latest report, we have in our cache and will be useful while getting new reports from server.
+###Get Latest Report **postid** from cache
+At present, only latest 10 posts are cached. Before attaching them to adapter, we'll take a note of the latest report's **postid**. This **latestpostid** variable will help us to keep a track of the latest report, we have in our cache and will be useful while getting new reports from server.
 
 ###Getting new reports from server
-After we make a post request with params 'latestpostid' to the backend server, the server will then return a list of reports that consists of two parts:  
-**1.** All the reports whose 'postid' is greater than that of our request params 'latestpostid'. Infact this is a list of new reports.  
-**2.** All the reports whose 'postid' is less than or equal to 'latestpostid'. This will be useful for refreshing our old feeds which are currently on the user screen
+After we make a post request with params **latestpostid** to the backend server, the server will then return a list of reports that consists of two parts:  
+**1.** All the reports whose **postid** is greater than that of our request params **latestpostid**. Infact this is a list of new reports.  
+**2.** All the reports whose **postid** is less than or equal to **latestpostid**. This will be useful for refreshing our old feeds which are currently on the user screen
 
 Why are we dividing the list in two parts:
 
@@ -24,7 +24,7 @@ Second part of the list contains the reports which are already on user's screen 
 ###FAQ's
 
 **1. What if a report is deleted on server? After all the report survives in cache and will be visible to user irrespective to the refreshing of data from server?**
-For this we'll code the 'update data' method in such a way that if a 'postid' from response list doesn't match with the respective report's 'postid' in the adapter, we'll delete it. After all the order of reports 'postid' from response and that of in cache are same. For eg, Let us say we have latest post id in cache as 400. The other report's 'postid' are 399,398 ... 391.  We return reports from server and their postid's are 403,402,401,400,399,**388,386** ... 391. You can see that a report with 'postid' as **387** is removed by server for some reason. When the 'update data' method checks for the refreshing of a post currently being displayed on the user screen with 'postid' 387 isnt there in the response list, it will simply delete it.
+For this we'll code the 'update data' method in such a way that if a **postid** from response list doesn't match with the respective report's **postid** in the adapter, we'll delete it. After all the order of reports **postid** from response and that of in cache are same. For eg, Let us say we have latest post id in cache as 400. The other report's **postid** are 399,398 ... 391.  We return reports from server and their postid's are 403,402,401,400,399,**388,386** ... 391. You can see that a report with **postid** as **387** is removed by server for some reason. When the 'update data' method checks for the refreshing of a post currently being displayed on the user screen with **postid** 387 isn't there in the response list, it will simply delete it.
 
 **2. Why are not we refreshing the whole data at once when we get server response?**
 This is because of two hassles:
