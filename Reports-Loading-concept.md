@@ -31,3 +31,6 @@ This is because of two hassles:
     1. The scroll position being changed when refreshing the whole data. This will look awkward when a user has scrolled to 2nd or 3rd item and response delays. Imagine yourself how it feels when you are reading a line and the list jumps to top.
     2. Preventing unnecessary view creation again when we are refreshing our data. This helps to give less processing and thereby saving battery and making app more responsive.
 
+**3. When to update cache with new reports?**
+It's simple, just save the response list's first 10 elements. This group contacts the latest reports. The other old reports excluding these latest 10 in cache are automatically removed. Hence controlling storage on device.
+
